@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <!-- Gradient voor VR bril -->
+    <linearGradient id="vrGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#b24bf3"/>
+      <stop offset="100%" style="stop-color:#00d4ff"/>
+    </linearGradient>
+    <!-- Glow effect -->
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Achtergrond cirkel -->
+  <circle cx="50" cy="50" r="48" fill="#12121a" stroke="url(#vrGradient)" stroke-width="2"/>
+  
+  <!-- VR Headset vorm -->
+  <g filter="url(#glow)">
+    <!-- Hoofdband -->
+    <path d="M20 45 Q50 25 80 45" fill="none" stroke="url(#vrGradient)" stroke-width="3" stroke-linecap="round"/>
+    
+    <!-- VR Bril body -->
+    <rect x="22" y="40" width="56" height="28" rx="8" fill="#1a1a25" stroke="url(#vrGradient)" stroke-width="2"/>
+    
+    <!-- Linker lens -->
+    <circle cx="38" cy="54" r="10" fill="#0a0a0f" stroke="#00d4ff" stroke-width="1.5"/>
+    <circle cx="38" cy="54" r="6" fill="none" stroke="#00d4ff" stroke-width="0.5" opacity="0.5"/>
+    
+    <!-- Rechter lens -->
+    <circle cx="62" cy="54" r="10" fill="#0a0a0f" stroke="#00d4ff" stroke-width="1.5"/>
+    <circle cx="62" cy="54" r="6" fill="none" stroke="#00d4ff" stroke-width="0.5" opacity="0.5"/>
+    
+    <!-- Neus brug -->
+    <path d="M46 58 Q50 62 54 58" fill="none" stroke="#b24bf3" stroke-width="1.5"/>
+  </g>
+  
+  <!-- Kleine accent lijnen voor tech feel -->
+  <line x1="15" y1="75" x2="25" y2="75" stroke="#00ff88" stroke-width="1" opacity="0.6"/>
+  <line x1="75" y1="75" x2="85" y2="75" stroke="#00ff88" stroke-width="1" opacity="0.6"/>
+</svg>

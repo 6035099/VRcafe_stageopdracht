@@ -1,0 +1,167 @@
+---
+/**
+ * VRCafe Haarlem Todo App
+ * Hoofdpagina met todo-functionaliteit
+ */
+
+// Import CSS voor Astro bundling
+import '../styles/global.css';
+---
+
+<html lang="nl">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/logo.svg" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="description" content="Moderne todo-app voor VRCafe Haarlem - Beheer je taken met stijl" />
+		<meta name="theme-color" content="#0a0a0f" />
+		<meta name="generator" content={Astro.generator} />
+		
+		<!-- Google Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+		
+		<title>VRCafe Haarlem Todo App</title>
+	</head>
+	
+	<body>
+		<div class="app-container">
+			<!-- Header met logo en titel -->
+			<header class="app-header">
+				<div class="header-content">
+					<div class="logo-section">
+						<img src="/logo.svg" alt="VRCafe Haarlem Logo" class="logo" />
+						<div>
+							<h1 class="app-title">VRCafe Haarlem Todo App</h1>
+							<p class="app-subtitle">Beheer je taken met stijl</p>
+						</div>
+					</div>
+				</div>
+			</header>
+
+			<!-- Hoofdcontent -->
+			<main class="app-main">
+				<!-- Sidebar voor categorieën (desktop) -->
+				<aside class="sidebar">
+					<section class="sidebar-section">
+						<h2 class="sidebar-title">Categorieën</h2>
+						
+						<!-- Categorie lijst -->
+						<nav class="category-list" id="categoryList" aria-label="Categorie navigatie">
+							<!-- Wordt gevuld door JavaScript -->
+						</nav>
+						
+						<!-- Nieuwe categorie toevoegen -->
+						<form class="add-category-form" id="addCategoryForm">
+							<input 
+								type="text" 
+								class="add-category-input" 
+								id="newCategoryInput"
+								placeholder="Nieuwe categorie..."
+								maxlength="30"
+								aria-label="Nieuwe categorie naam"
+							/>
+							<button type="submit" class="add-category-btn" aria-label="Categorie toevoegen">+</button>
+						</form>
+					</section>
+				</aside>
+
+				<!-- Content gebied -->
+				<div class="content-area">
+					<!-- Mobile categorie dropdown -->
+					<div class="mobile-category-select">
+						<select class="mobile-dropdown" id="mobileCategorySelect" aria-label="Selecteer categorie">
+							<!-- Wordt gevuld door JavaScript -->
+						</select>
+					</div>
+					
+					<!-- Taak toevoegen formulier -->
+					<section class="task-form" aria-labelledby="taskFormTitle">
+						<h2 class="sr-only" id="taskFormTitle">Nieuwe taak toevoegen</h2>
+						<form id="taskForm">
+							<div class="form-row">
+								<div class="form-group task-input-group">
+									<label class="form-label" for="taskInput">Taak</label>
+									<input 
+										type="text" 
+										class="form-input" 
+										id="taskInput"
+										placeholder="Wat moet je doen?"
+										required
+										maxlength="200"
+									/>
+								</div>
+								
+								<div class="form-group">
+									<label class="form-label" for="taskCategory">Categorie</label>
+									<select class="form-select" id="taskCategory">
+										<!-- Wordt gevuld door JavaScript -->
+									</select>
+								</div>
+								
+								<div class="form-group">
+									<label class="form-label" for="taskDate">Datum (optioneel)</label>
+									<input 
+										type="date" 
+										class="form-input" 
+										id="taskDate"
+									/>
+								</div>
+							</div>
+							
+							<button type="submit" class="submit-btn">
+								<span>✨</span>
+								<span>Taak Toevoegen</span>
+							</button>
+						</form>
+					</section>
+					
+					<!-- Filters en sortering -->
+					<section class="filters-section" aria-label="Filter en sorteer opties">
+						<div class="filter-group">
+							<span class="filter-label">Filter:</span>
+							<button class="filter-btn active" data-filter="all">Alle</button>
+							<button class="filter-btn" data-filter="active">Onvoltooid</button>
+							<button class="filter-btn" data-filter="completed">Voltooid</button>
+						</div>
+						
+						<div class="filter-group">
+							<span class="filter-label">Sorteer:</span>
+							<select class="sort-select" id="sortSelect" aria-label="Sorteer taken">
+								<option value="newest">Nieuwste eerst</option>
+								<option value="oldest">Oudste eerst</option>
+								<option value="date">Op datum</option>
+							</select>
+						</div>
+						
+						<button class="clear-completed-btn" id="clearCompletedBtn">
+							🗑️ Voltooide verwijderen
+						</button>
+					</section>
+					
+					<!-- Taken container -->
+					<section class="tasks-container" id="tasksContainer" aria-label="Taken overzicht">
+						<!-- Wordt gevuld door JavaScript -->
+					</section>
+				</div>
+			</main>
+
+			<!-- Footer -->
+			<footer class="app-footer">
+				<div class="footer-content">
+					<p class="footer-text">
+						© 2024 VRCafe Haarlem - Stage-opdracht Todo App
+					</p>
+					<nav class="footer-links">
+						<a href="#" class="footer-link">Over VRCafe</a>
+						<a href="#" class="footer-link">Contact</a>
+					</nav>
+				</div>
+			</footer>
+		</div>
+		
+		<!-- JavaScript voor todo-functionaliteit -->
+		<script src="../scripts/todo.js"></script>
+	</body>
+</html>
